@@ -1,4 +1,4 @@
-# Context precision evaluation
+# Ragas evaluation
 
 Requires Python 3.10 or newer. Run from the repository root:
 
@@ -12,28 +12,44 @@ Edit the repository-root `.env` to replace the dummy API key and select an evalu
 The endpoint can be changed for an OpenAI-compatible provider that supports
 structured outputs. Existing environment variables take precedence over `.env`.
 
+## Run the JSONL test sets
+
+Set `LITERATURE_EXPLORER_BASE_URL` to the OpenAI-compatible API base URL and
+`LITERATURE_EXPLORER_API_KEY` to its key in the repository-root `.env`.
+`LITERATURE_EXPLORER_MODEL` defaults to `literatureexplorer`. The endpoint must
+return the generated answer and a top-level `contexts` array of objects with
+`text` fields in retrieval order, as in the ReAct completion export. The Ragas
+evaluator uses the existing `OPENAI_*` and `RAGAS_EVALUATOR_MODEL` settings.
+
 ```bash
-python3 task2/evaluate_context_precision.py --dry-run
-python3 task2/evaluate_context_precision.py
+python3 task2/capture_test_answers.py --dry-run
+python3 task2/capture_test_answers.py --test-set sample
 ```
 
-The first command validates the input without API calls or installed dependencies.
-The second calls the evaluator LLM and saves scores to
-`task2/context_precision_results.json`. API calls may incur charges.
+Capture defaults to all six sets, including the five-case smoke test. Pass
+`--test-set single_paper paraphrase` to select specific sets. Capture writes
+one matching JSONL file per set under `task2/test_answers/`, with each
+question, generated answer, and ranked context strings. Rerunning capture
+replaces the selected files after each set completes.
 
-The two exports represent the same question, not two independent answered
-questions. The completion export contains the generated answer and contexts;
-the context-only export contains the question and another context list. Both
-lists are evaluated separately using the existing generated answer. Context
-order and duplicate chunks are preserved; retrieval similarity scores are not
-evaluation scores.
+## Run all three Ragas metrics
 
-There is no human reference answer, so this example uses Ragas
-`ContextUtilization`, the current collections API equivalent of
-`LLMContextPrecisionWithoutReference`. It checks whether retrieved chunks help
-support the generated answer and rewards relevant chunks ranked earlier.
-Scores range from 0 to 1, with higher values indicating better ranking. This
-does not establish that the generated answer is factually correct or penalize
-all duplicate chunks. LLM judgments can vary between runs.
+```bash
+python3 task2/evaluate_ragas.py --test-set sample
+```
 
-See the [Ragas context precision documentation](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/).
+Pass the test set filename stem to `--test-set`. The evaluator matches cases by ID,
+uses references from `test_sets/`, and reads ranked contexts and generated responses
+from `test_answers/`. It writes per-case context precision, context recall, and
+noise sensitivity scores to JSON and CSV reports in `task2/evaluation_results/ragas/`
+using the selected test set name. Rerunning a set overwrites its reports.
+
+Noise sensitivity uses Ragas's relevant-context mode. Cases with a missing reference
+or empty context array are skipped. A missing generated response skips only noise
+sensitivity. Skipped or undefined scores appear as null in JSON and blank in CSV.
+Add `--dry-run` to validate inputs without API calls or report writes. Sets with
+no scorable cases still produce reports without evaluator API calls.
+
+## Notes
+
+ - Gemma4 26B is used for evaluation model
