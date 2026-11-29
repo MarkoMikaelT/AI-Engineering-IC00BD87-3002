@@ -1,4 +1,4 @@
-"""Evaluate context precision, context recall, and noise sensitivity from saved answers."""
+"""Evaluate context precision, context recall, and faithfulness from saved answers."""
 
 import argparse
 import asyncio
@@ -14,8 +14,7 @@ from capture_test_answers import TEST_ANSWER_DIR, TEST_SET_DIR, load_test_cases
 
 HERE = Path(__file__).resolve().parent
 RESULTS_DIR = HERE / "evaluation_results" / "ragas"
-METRIC_FIELDS = ("context_precision", "context_recall", "noise_sensitivity")
-NOISE_MODE = "relevant"
+METRIC_FIELDS = ("context_precision", "context_recall", "faithfulness")
 
 
 def load_saved_samples(test_path):
@@ -51,12 +50,16 @@ def sample_label(sample):
     return f"{sample['file']} / {sample['id']}"
 
 
-def skip_reason(sample):
-    if not (sample.get("reference") or "").strip():
-        return "missing reference"
+def metric_skip_reasons(sample):
     if not sample["retrieved_contexts"]:
-        return "no retrieved contexts"
-    return ""
+        return dict.fromkeys(METRIC_FIELDS, "no retrieved contexts")
+    reasons = {}
+    if not (sample.get("reference") or "").strip():
+        reasons.update(context_precision="missing reference", context_recall="missing reference")
+    response = sample["response"]
+    if not isinstance(response, str) or not response.strip():
+        reasons["faithfulness"] = "missing response"
+    return reasons
 
 
 def write_reports(report, output):
@@ -76,9 +79,7 @@ def write_reports(report, output):
 
 
 def make_result(sample):
-    reason = skip_reason(sample)
-    response = sample["response"]
-    missing_response = not isinstance(response, str) or not response.strip()
+    reasons = metric_skip_reasons(sample)
     return {
         "file": sample["file"],
         "id": sample["id"],
@@ -86,8 +87,8 @@ def make_result(sample):
         "question": sample["user_input"],
         "context_count": len(sample["retrieved_contexts"]),
         **dict.fromkeys(METRIC_FIELDS),
-        "status": "skipped" if reason else "pending",
-        "skip_reason": reason or ("noise_sensitivity: missing response" if missing_response else ""),
+        "status": "skipped" if len(reasons) == len(METRIC_FIELDS) else "pending",
+        "skip_reason": ", ".join(f"{name}: {reason}" for name, reason in reasons.items()),
     }
 
 
@@ -95,7 +96,7 @@ async def score_samples(samples, results):
     from dotenv import load_dotenv
     from openai import AsyncOpenAI
     from ragas.llms import llm_factory
-    from ragas.metrics.collections import ContextPrecision, ContextRecall, NoiseSensitivity
+    from ragas.metrics.collections import ContextPrecision, ContextRecall, Faithfulness
 
     load_dotenv(HERE.parent / ".env")
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
@@ -110,11 +111,11 @@ async def score_samples(samples, results):
         timeout=60.0,
         max_retries=2,
     ) as client:
-        llm = llm_factory(model, client=client)
+        llm = llm_factory(model, client=client, max_tokens=4096)
         metrics = {
             "context_precision": ContextPrecision(llm=llm),
             "context_recall": ContextRecall(llm=llm),
-            "noise_sensitivity": NoiseSensitivity(llm=llm, mode=NOISE_MODE),
+            "faithfulness": Faithfulness(llm=llm),
         }
         for index, (sample, result) in enumerate(zip(samples, results), start=1):
             progress = f"[{index}/{len(samples)}] {sample_label(sample)}"
@@ -123,15 +124,15 @@ async def score_samples(samples, results):
                 continue
 
             print(f"{progress}: scoring {result['context_count']} retrieved contexts", flush=True)
-            inputs = {field: sample[field] for field in ("user_input", "reference", "retrieved_contexts")}
-            reasons = [result["skip_reason"]] if result["skip_reason"] else []
+            inputs = {field: sample[field] for field in ("user_input", "retrieved_contexts")}
+            skipped = metric_skip_reasons(sample)
+            reasons = [result["skip_reason"]] if skipped else []
             for name, metric in metrics.items():
-                metric_inputs = inputs
-                if name == "noise_sensitivity":
-                    if result["skip_reason"]:
-                        print("  noise_sensitivity: skipped (missing response)", flush=True)
-                        continue
-                    metric_inputs = {**inputs, "response": sample["response"]}
+                if name in skipped:
+                    print(f"  {name}: skipped ({skipped[name]})", flush=True)
+                    continue
+                answer_field = "response" if name == "faithfulness" else "reference"
+                metric_inputs = {**inputs, answer_field: sample[answer_field]}
                 print(f"  {name}: running", flush=True)
                 started = monotonic()
                 try:
@@ -162,7 +163,6 @@ async def evaluate(name, samples, results):
     write_reports(
         {
             "metrics": list(METRIC_FIELDS),
-            "noise_sensitivity_mode": NOISE_MODE,
             "evaluator_model": model,
             "reference_source": f"test_sets/{name}.jsonl",
             "answer_source": f"test_answers/{name}.jsonl",
