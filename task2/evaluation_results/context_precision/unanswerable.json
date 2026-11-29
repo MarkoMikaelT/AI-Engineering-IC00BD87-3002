@@ -1,0 +1,167 @@
+{
+  "metric": "ContextUtilization (context precision without reference)",
+  "evaluator_model": "wnofibsjlomanbprgbdp",
+  "answer_source": "test_answers/unanswerable.jsonl",
+  "results": [
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did LiteratureExplorer\u2019s first API call cost?",
+      "context_count": 5,
+      "id": "LE-UA-01",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.36666666664833336
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Who approved LiteratureExplorer\u2019s launch?",
+      "context_count": 5,
+      "id": "LE-UA-02",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.4499999999775
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "How many people used LiteratureExplorer yesterday?",
+      "context_count": 5,
+      "id": "LE-UA-03",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.8041666666465626
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What was LiteratureExplorer\u2019s slowest request yesterday?",
+      "context_count": 5,
+      "id": "LE-UA-04",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.6388888888675925
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What is LiteratureExplorer\u2019s internal support email?",
+      "context_count": 5,
+      "id": "LE-UA-05",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.8333333332916666
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did users rate LiteratureExplorer last month?",
+      "context_count": 5,
+      "id": "LE-UA-06",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Which health agent did our team trial?",
+      "context_count": 5,
+      "id": "LE-UA-07",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.9999999999
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What grade used our math agent first?",
+      "context_count": 5,
+      "id": "LE-UA-08",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.5333333333155555
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did our first simulation run cost?",
+      "context_count": 5,
+      "id": "LE-UA-09",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.4499999999775
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Which coding agent did our team deploy?",
+      "context_count": 5,
+      "id": "LE-UA-10",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did our data agent find in yesterday\u2019s sales?",
+      "context_count": 5,
+      "id": "LE-UA-11",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.4499999999775
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did our mouse-control agent click first?",
+      "context_count": 5,
+      "id": "LE-UA-12",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Which Voyager world did our team use?",
+      "context_count": 5,
+      "id": "LE-UA-13",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.6791666666496875
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What did our users choose in the ChoiceMates trial?",
+      "context_count": 5,
+      "id": "LE-UA-14",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What grade did our assistant receive in the ethics review?",
+      "context_count": 5,
+      "id": "LE-UA-15",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.94999999997625
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Which model size passed our internal scaling test?",
+      "context_count": 5,
+      "id": "LE-UA-16",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.8333333332916666
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What was our chatbot\u2019s sycophancy score last week?",
+      "context_count": 5,
+      "id": "LE-UA-17",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.9166666666361111
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "How many runs did our agent design search take?",
+      "context_count": 5,
+      "id": "LE-UA-18",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "What score did G-Eval give our draft?",
+      "context_count": 5,
+      "id": "LE-UA-19",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.32499999998375
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "question": "Which agents handled ticket 427 in our AutoGen setup?",
+      "context_count": 5,
+      "id": "LE-UA-20",
+      "question_type": "unanswerable",
+      "context_precision_without_reference": 0.8333333332916666
+    }
+  ]
+}

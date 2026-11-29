@@ -1,0 +1,73 @@
+{
+  "metrics": [
+    "context_precision",
+    "context_recall",
+    "noise_sensitivity"
+  ],
+  "noise_sensitivity_mode": "relevant",
+  "evaluator_model": "wnofibsjlomanbprgbdp",
+  "reference_source": "test_sets/sample.jsonl",
+  "answer_source": "test_answers/sample.jsonl",
+  "results": [
+    {
+      "file": "sample.jsonl",
+      "id": "LE-001",
+      "question_type": "single_paper",
+      "question": "What is ReAct?",
+      "context_count": 5,
+      "context_precision": 0.99999999998,
+      "context_recall": 1.0,
+      "noise_sensitivity": 0.8333333333333334,
+      "status": "scored",
+      "skip_reason": ""
+    },
+    {
+      "file": "sample.jsonl",
+      "id": "LE-002",
+      "question_type": "paraphrase",
+      "question": "Can an agent look things up as it goes?",
+      "context_count": 5,
+      "context_precision": 0.0,
+      "context_recall": 0.6666666666666666,
+      "noise_sensitivity": 0.25,
+      "status": "scored",
+      "skip_reason": ""
+    },
+    {
+      "file": "sample.jsonl",
+      "id": "LE-003",
+      "question_type": "cross_paper",
+      "question": "Where do Transformer self-attention and ReAct get their information?",
+      "context_count": 5,
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "noise_sensitivity": 0.0,
+      "status": "scored",
+      "skip_reason": ""
+    },
+    {
+      "file": "sample.jsonl",
+      "id": "LE-004",
+      "question_type": "unanswerable",
+      "question": "What did LiteratureExplorer\u2019s first API call cost?",
+      "context_count": 5,
+      "context_precision": null,
+      "context_recall": null,
+      "noise_sensitivity": null,
+      "status": "skipped",
+      "skip_reason": "missing reference"
+    },
+    {
+      "file": "sample.jsonl",
+      "id": "LE-005",
+      "question_type": "broad",
+      "question": "How do AI agents work?",
+      "context_count": 5,
+      "context_precision": null,
+      "context_recall": null,
+      "noise_sensitivity": null,
+      "status": "skipped",
+      "skip_reason": "missing reference"
+    }
+  ]
+}

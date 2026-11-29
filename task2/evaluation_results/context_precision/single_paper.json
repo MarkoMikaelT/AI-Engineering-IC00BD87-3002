@@ -1,0 +1,167 @@
+{
+  "metric": "ContextUtilization (context precision without reference)",
+  "evaluator_model": "wnofibsjlomanbprgbdp",
+  "answer_source": "test_answers/single_paper.jsonl",
+  "results": [
+    {
+      "file": "single_paper.jsonl",
+      "question": "What is ReAct?",
+      "context_count": 5,
+      "id": "LE-SP-01",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "Why does the Transformer use positional encodings?",
+      "context_count": 5,
+      "id": "LE-SP-02",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999995
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does Agent Forest combine outputs?",
+      "context_count": 5,
+      "id": "LE-SP-03",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.8666666666377778
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "Why track cost in agent benchmarks?",
+      "context_count": 5,
+      "id": "LE-SP-04",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999995
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What mattered most in the ReAct brittleness study?",
+      "context_count": 5,
+      "id": "LE-SP-05",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What limits single-vector top-k retrieval?",
+      "context_count": 5,
+      "id": "LE-SP-06",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How is the Personal Health Agent organized?",
+      "context_count": 5,
+      "id": "LE-SP-07",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What does EduAgentQG check?",
+      "context_count": 5,
+      "id": "LE-SP-08",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.9999999999
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does AI Scientist-v2 explore experiments?",
+      "context_count": 5,
+      "id": "LE-SP-09",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does G-Eval assess text?",
+      "context_count": 5,
+      "id": "LE-SP-10",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What makes an LLM ability emergent?",
+      "context_count": 5,
+      "id": "LE-SP-11",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.94999999997625
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What is model sycophancy?",
+      "context_count": 5,
+      "id": "LE-SP-12",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.6791666666496875
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does ChoiceMates use agents?",
+      "context_count": 5,
+      "id": "LE-SP-13",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.94999999997625
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does Data Interpreter break up tasks?",
+      "context_count": 5,
+      "id": "LE-SP-14",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What counts as an advanced AI assistant?",
+      "context_count": 5,
+      "id": "LE-SP-15",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.8041666666465626
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What does Voyager store in its skill library?",
+      "context_count": 5,
+      "id": "LE-SP-16",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How do Generative Agents use memories?",
+      "context_count": 5,
+      "id": "LE-SP-17",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How do AutoGen agents work together?",
+      "context_count": 5,
+      "id": "LE-SP-18",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.8041666666465626
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "What does Meta Agent Search generate?",
+      "context_count": 5,
+      "id": "LE-SP-19",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "single_paper.jsonl",
+      "question": "How does Surfer 2 interact with computers?",
+      "context_count": 5,
+      "id": "LE-SP-20",
+      "question_type": "single_paper",
+      "context_precision_without_reference": 0.7555555555303703
+    }
+  ]
+}

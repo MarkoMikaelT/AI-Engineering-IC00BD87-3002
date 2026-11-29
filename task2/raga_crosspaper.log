@@ -1,0 +1,269 @@
+(.venv) deb@dell-debian:~/Documents/AI-Engineering-IC00BD87-3002/task2$ python3 evaluate_ragas.py --test-set cross_paper
+Loaded 20 cases for cross_paper: 20 scorable, 0 skipped.
+Evaluator model: wnofibsjlomanbprgbdp
+[1/20] cross_paper.jsonl / LE-CP-01: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.1s)
+  context_recall: running
+  context_recall: 1.0000 (2.8s)
+  faithfulness: running
+  faithfulness: 1.0000 (3.8s)
+[2/20] cross_paper.jsonl / LE-CP-02: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2500 (6.8s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (7.5s)
+[3/20] cross_paper.jsonl / LE-CP-03: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.7s)
+  context_recall: running
+  context_recall: 0.5000 (2.6s)
+  faithfulness: running
+  faithfulness: 0.9231 (12.1s)
+[4/20] cross_paper.jsonl / LE-CP-04: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.0s)
+  context_recall: running
+  context_recall: 0.0000 (2.3s)
+  faithfulness: running
+  faithfulness: 0.8462 (11.9s)
+[5/20] cross_paper.jsonl / LE-CP-05: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.3333 (2.8s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.6s)
+[6/20] cross_paper.jsonl / LE-CP-06: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.6667 (3.0s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.9s)
+[7/20] cross_paper.jsonl / LE-CP-07: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.1s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.8s)
+[8/20] cross_paper.jsonl / LE-CP-08: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2000 (7.1s)
+  context_recall: running
+  context_recall: 0.5000 (2.0s)
+  faithfulness: running
+  faithfulness: 1.0000 (8.2s)
+[9/20] cross_paper.jsonl / LE-CP-09: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 0.4000 (5.8s)
+[10/20] cross_paper.jsonl / LE-CP-10: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.0s)
+  context_recall: running
+  context_recall: 0.5000 (2.6s)
+  faithfulness: running
+  faithfulness: 0.4167 (18.7s)
+[11/20] cross_paper.jsonl / LE-CP-11: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (10.9s)
+[12/20] cross_paper.jsonl / LE-CP-12: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.0000 (2.6s)
+  faithfulness: running
+  faithfulness: 0.7143 (8.0s)
+[13/20] cross_paper.jsonl / LE-CP-13: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 1.0000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (4.0s)
+[14/20] cross_paper.jsonl / LE-CP-14: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.7500 (7.3s)
+  context_recall: running
+  context_recall: 1.0000 (2.5s)
+  faithfulness: running
+  faithfulness: 1.0000 (11.4s)
+[15/20] cross_paper.jsonl / LE-CP-15: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.6s)
+  context_recall: running
+  context_recall: 0.5000 (2.9s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.6s)
+[16/20] cross_paper.jsonl / LE-CP-16: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (6.8s)
+  context_recall: running
+  context_recall: 1.0000 (2.0s)
+  faithfulness: running
+Evaluation failed: [16/20] cross_paper.jsonl / LE-CP-16: faithfulness failed after 13.0s (IncompleteOutputException): The output is incomplete due to a max_tokens length limit.
+(.venv) deb@dell-debian:~/Documents/AI-Engineering-IC00BD87-3002/task2$ python3 evaluate_ragas.py --test-set cross_paper
+Loaded 20 cases for cross_paper: 20 scorable, 0 skipped.
+Evaluator model: wnofibsjlomanbprgbdp
+[1/20] cross_paper.jsonl / LE-CP-01: scoring 5 retrieved contexts
+  context_precision: running
+API call failed on attempt 1: Request timed out.
+Max retries exceeded. Total attempts: 1, Last error: Request timed out.
+Evaluation failed: [1/20] cross_paper.jsonl / LE-CP-01: context_precision failed after 181.6s (InstructorRetryException): Request timed out.
+(.venv) deb@dell-debian:~/Documents/AI-Engineering-IC00BD87-3002/task2$ python3 evaluate_ragas.py --test-set cross_paper
+Loaded 20 cases for cross_paper: 20 scorable, 0 skipped.
+Evaluator model: wnofibsjlomanbprgbdp
+[1/20] cross_paper.jsonl / LE-CP-01: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (9.3s)
+  context_recall: running
+  context_recall: 1.0000 (3.6s)
+  faithfulness: running
+  faithfulness: 0.6667 (5.1s)
+[2/20] cross_paper.jsonl / LE-CP-02: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (9.1s)
+  context_recall: running
+  context_recall: 0.5000 (3.2s)
+  faithfulness: running
+  faithfulness: 1.0000 (10.3s)
+[3/20] cross_paper.jsonl / LE-CP-03: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (9.8s)
+  context_recall: running
+  context_recall: 0.5000 (3.4s)
+  faithfulness: running
+  faithfulness: 0.9333 (16.9s)
+[4/20] cross_paper.jsonl / LE-CP-04: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (8.5s)
+  context_recall: running
+  context_recall: 0.0000 (3.1s)
+  faithfulness: running
+  faithfulness: 0.8462 (14.8s)
+[5/20] cross_paper.jsonl / LE-CP-05: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (8.4s)
+  context_recall: running
+  context_recall: 0.3333 (3.4s)
+  faithfulness: running
+  faithfulness: 0.0000 (3.1s)
+[6/20] cross_paper.jsonl / LE-CP-06: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (8.9s)
+  context_recall: running
+  context_recall: 0.6667 (4.2s)
+  faithfulness: running
+  faithfulness: 1.0000 (4.2s)
+[7/20] cross_paper.jsonl / LE-CP-07: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.5000 (2.4s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.8s)
+[8/20] cross_paper.jsonl / LE-CP-08: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.3250 (7.2s)
+  context_recall: running
+  context_recall: 0.5000 (2.1s)
+  faithfulness: running
+  faithfulness: 1.0000 (8.6s)
+[9/20] cross_paper.jsonl / LE-CP-09: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.3333 (7.0s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 0.2500 (5.2s)
+[10/20] cross_paper.jsonl / LE-CP-10: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.0s)
+  context_recall: running
+  context_recall: 0.5000 (2.6s)
+  faithfulness: running
+  faithfulness: 0.4167 (12.2s)
+[11/20] cross_paper.jsonl / LE-CP-11: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.0s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (12.4s)
+[12/20] cross_paper.jsonl / LE-CP-12: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 0.0000 (2.4s)
+  faithfulness: running
+  faithfulness: 0.8750 (8.6s)
+[13/20] cross_paper.jsonl / LE-CP-13: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 1.0000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (4.0s)
+[14/20] cross_paper.jsonl / LE-CP-14: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.3s)
+  context_recall: running
+  context_recall: 1.0000 (2.4s)
+  faithfulness: running
+  faithfulness: 1.0000 (12.0s)
+[15/20] cross_paper.jsonl / LE-CP-15: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 0.5000 (2.4s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.6s)
+[16/20] cross_paper.jsonl / LE-CP-16: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (6.8s)
+  context_recall: running
+  context_recall: 1.0000 (2.2s)
+  faithfulness: running
+  faithfulness: 1.0000 (15.7s)
+[17/20] cross_paper.jsonl / LE-CP-17: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2500 (7.3s)
+  context_recall: running
+  context_recall: 0.5000 (2.2s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.9s)
+[18/20] cross_paper.jsonl / LE-CP-18: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (6.6s)
+  context_recall: running
+  context_recall: 0.5000 (2.2s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.7s)
+[19/20] cross_paper.jsonl / LE-CP-19: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2500 (7.2s)
+  context_recall: running
+  context_recall: 0.5000 (2.3s)
+  faithfulness: running
+  faithfulness: 0.5000 (8.1s)
+[20/20] cross_paper.jsonl / LE-CP-20: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.1s)
+  context_recall: running
+  context_recall: 0.5000 (2.6s)
+  faithfulness: running
+  faithfulness: 0.6000 (5.9s)
+Saved results to /home/deb/Documents/AI-Engineering-IC00BD87-3002/task2/evaluation_results/ragas/cross_paper.json
+Saved results to /home/deb/Documents/AI-Engineering-IC00BD87-3002/task2/evaluation_results/ragas/cross_paper.csv
+Finished: 20 scored, 0 partial, 0 skipped

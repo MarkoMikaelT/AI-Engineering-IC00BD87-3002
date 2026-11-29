@@ -1,0 +1,167 @@
+{
+  "metric": "ContextUtilization (context precision without reference)",
+  "evaluator_model": "wnofibsjlomanbprgbdp",
+  "answer_source": "test_answers/paraphrase.jsonl",
+  "results": [
+    {
+      "file": "paraphrase.jsonl",
+      "question": "Can an agent think and look things up as it goes?",
+      "context_count": 5,
+      "id": "LE-PP-01",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.8874999999778125
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does the original Transformer know the order of tokens?",
+      "context_count": 5,
+      "id": "LE-PP-02",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does Agent Forest pick an answer from several tries?",
+      "context_count": 5,
+      "id": "LE-PP-03",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "Why isn't an agent's accuracy score enough?",
+      "context_count": 5,
+      "id": "LE-PP-04",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.9999999999
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "Did ReAct do better when its examples matched the task?",
+      "context_count": 5,
+      "id": "LE-PP-05",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.19999999998
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "Why can't a single-vector search return every possible set of top results?",
+      "context_count": 5,
+      "id": "LE-PP-06",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "What jobs do the health agent's specialists do?",
+      "context_count": 5,
+      "id": "LE-PP-07",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.9166666666361111
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does EduAgentQG judge a math question?",
+      "context_count": 5,
+      "id": "LE-PP-08",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.19999999998
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does AI Scientist-v2 search for experiments?",
+      "context_count": 5,
+      "id": "LE-PP-09",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does G-Eval judge a written answer?",
+      "context_count": 5,
+      "id": "LE-PP-10",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "When does a skill count as emerging with model size?",
+      "context_count": 5,
+      "id": "LE-PP-11",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.8333333332916666
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "What is it called when a model agrees at the expense of facts?",
+      "context_count": 5,
+      "id": "LE-PP-12",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.7499999999625
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "Who steers the agents in ChoiceMates?",
+      "context_count": 5,
+      "id": "LE-PP-13",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does Data Interpreter split a big problem?",
+      "context_count": 5,
+      "id": "LE-PP-14",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does the ethics paper define an AI assistant?",
+      "context_count": 5,
+      "id": "LE-PP-15",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.5888888888692593
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "What does Voyager save for later reuse?",
+      "context_count": 5,
+      "id": "LE-PP-16",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How do Generative Agents use past experiences to plan?",
+      "context_count": 5,
+      "id": "LE-PP-17",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.9999999999666667
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "How does AutoGen let several agents tackle one task?",
+      "context_count": 5,
+      "id": "LE-PP-18",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.94999999997625
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "What does the Meta Agent Search designer write?",
+      "context_count": 5,
+      "id": "LE-PP-19",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.249999999975
+    },
+    {
+      "file": "paraphrase.jsonl",
+      "question": "What kind of input lets Surfer 2 use a computer?",
+      "context_count": 5,
+      "id": "LE-PP-20",
+      "question_type": "paraphrase",
+      "context_precision_without_reference": 0.99999999995
+    }
+  ]
+}

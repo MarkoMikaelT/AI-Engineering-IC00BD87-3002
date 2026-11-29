@@ -1,0 +1,167 @@
+{
+  "metric": "ContextUtilization (context precision without reference)",
+  "evaluator_model": "wnofibsjlomanbprgbdp",
+  "answer_source": "test_answers/cross_paper.jsonl",
+  "results": [
+    {
+      "file": "cross_paper.jsonl",
+      "question": "Where do Transformer self-attention and ReAct get their information?",
+      "context_count": 5,
+      "id": "LE-CP-01",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do ReAct and Agent Forest use extra model steps?",
+      "context_count": 5,
+      "id": "LE-CP-02",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do the two ReAct papers explain its gains?",
+      "context_count": 5,
+      "id": "LE-CP-03",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.99999999995
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "What should you measure before adding more agents?",
+      "context_count": 5,
+      "id": "LE-CP-04",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.4166666666458333
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do ReAct's lookup and single-vector search differ?",
+      "context_count": 5,
+      "id": "LE-CP-05",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do the ReAct follow-up and AI Agents That Matter challenge benchmark scores?",
+      "context_count": 5,
+      "id": "LE-CP-06",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do AutoGen and the Personal Health Agent use teams?",
+      "context_count": 5,
+      "id": "LE-CP-07",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do Generative Agents and Voyager use memory?",
+      "context_count": 5,
+      "id": "LE-CP-08",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.99999999998
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "What do Meta Agent Search and AI Scientist-v2 search for?",
+      "context_count": 5,
+      "id": "LE-CP-09",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do EduAgentQG and G-Eval judge text?",
+      "context_count": 5,
+      "id": "LE-CP-10",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.7499999999625
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "What improves with scale in Agent Forest and Emergent Abilities?",
+      "context_count": 5,
+      "id": "LE-CP-11",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.99999999995
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "Why can human agreement mislead AI evaluators?",
+      "context_count": 5,
+      "id": "LE-CP-12",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.8333333332916666
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "Who acts in ChoiceMates and ReAct?",
+      "context_count": 5,
+      "id": "LE-CP-13",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.19999999998
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do Data Interpreter and AI Scientist-v2 organize experiments?",
+      "context_count": 5,
+      "id": "LE-CP-14",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.999999999975
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do ChoiceMates and the ethics paper frame user control?",
+      "context_count": 5,
+      "id": "LE-CP-15",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do Voyager and Surfer 2 interact with their environments?",
+      "context_count": 5,
+      "id": "LE-CP-16",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.8333333332916666
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do Voyager and Meta Agent Search reuse past work?",
+      "context_count": 5,
+      "id": "LE-CP-17",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.19999999998
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do AutoGen and ChoiceMates coordinate agents?",
+      "context_count": 5,
+      "id": "LE-CP-18",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.0
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "What changes over time in Generative Agents and Meta Agent Search?",
+      "context_count": 5,
+      "id": "LE-CP-19",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.4166666666458333
+    },
+    {
+      "file": "cross_paper.jsonl",
+      "question": "How do Surfer 2 and AI Agents That Matter address cost?",
+      "context_count": 5,
+      "id": "LE-CP-20",
+      "question_type": "cross_paper",
+      "context_precision_without_reference": 0.49999999995
+    }
+  ]
+}

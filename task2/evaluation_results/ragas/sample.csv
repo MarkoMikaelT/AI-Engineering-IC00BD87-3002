@@ -1,0 +1,6 @@
+﻿file,id,question_type,question,context_count,context_precision,context_recall,noise_sensitivity,status,skip_reason
+sample.jsonl,LE-001,single_paper,What is ReAct?,5,0.99999999998,1.0,0.8333333333333334,scored,
+sample.jsonl,LE-002,paraphrase,Can an agent look things up as it goes?,5,0.0,0.6666666666666666,0.25,scored,
+sample.jsonl,LE-003,cross_paper,Where do Transformer self-attention and ReAct get their information?,5,0.0,1.0,0.0,scored,
+sample.jsonl,LE-004,unanswerable,What did LiteratureExplorer’s first API call cost?,5,,,,skipped,missing reference
+sample.jsonl,LE-005,broad,How do AI agents work?,5,,,,skipped,missing reference

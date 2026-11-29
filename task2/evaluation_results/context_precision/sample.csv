@@ -1,0 +1,6 @@
+﻿file,id,question_type,question,context_count,context_precision_without_reference,status
+sample.jsonl,LE-001,single_paper,What is ReAct?,5,0.99999999998,
+sample.jsonl,LE-002,paraphrase,Can an agent look things up as it goes?,5,0.8055555555287036,
+sample.jsonl,LE-003,cross_paper,Where do Transformer self-attention and ReAct get their information?,5,0.5833333333041666,
+sample.jsonl,LE-004,unanswerable,What did LiteratureExplorer’s first API call cost?,5,0.36666666664833336,
+sample.jsonl,LE-005,broad,How do AI agents work?,5,0.99999999998,
