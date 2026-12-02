@@ -8,47 +8,32 @@ source task2/.venv/bin/activate
 pip install -r task2/requirements.txt
 ```
 
-Edit the repository-root `.env` to replace the dummy API key and select an evaluator model.
-The endpoint can be changed for an OpenAI-compatible provider that supports
-structured outputs. Existing environment variables take precedence over `.env`.
+## Run the evaluations
 
-## Run the JSONL test sets
+In the repository-root `.env`, set `SUT_BASE_URL`, `SUT_API_KEY`, and
+`SUT_MODEL` for answer capture and latency. Set `OPENAI_API_KEY` and
+`RAGAS_EVALUATOR_MODEL` for scoring. Set `OPENAI_BASE_URL` if using a custom
+evaluator endpoint. Existing environment variables take precedence.
 
-Set `LITERATURE_EXPLORER_BASE_URL` to the OpenAI-compatible API base URL and
-`LITERATURE_EXPLORER_API_KEY` to its key in the repository-root `.env`.
-`LITERATURE_EXPLORER_MODEL` defaults to `literatureexplorer`. The endpoint must
-return the generated answer and a top-level `contexts` array of objects with
-`text` fields in retrieval order, as in the ReAct completion export. The Ragas
-evaluator uses the existing `OPENAI_*` and `RAGAS_EVALUATOR_MODEL` settings.
+Run from the repository root:
 
 ```bash
-python3 task2/capture_test_answers.py --dry-run
+# Capture answers and ranked contexts for the scoring scripts
 python3 task2/capture_test_answers.py --test-set sample
-```
 
-Capture defaults to all six sets, including the five-case smoke test. Pass
-`--test-set single_paper paraphrase` to select specific sets. Capture writes
-one matching JSONL file per set under `task2/test_answers/`, with each
-question, generated answer, and ranked context strings. Rerunning capture
-replaces the selected files after each set completes.
-
-## Run all three Ragas metrics
-
-```bash
+# Ragas context precision, context recall, and faithfulness
 python3 task2/evaluate_ragas.py --test-set sample
+
+# Standalone context precision NOT USED IN REPORT
+python3 task2/evaluate_context_precision.py --test-set sample
+
+# Live RAG endpoint latency
+python3 task2/evaluate_latency.py --test-set sample
 ```
 
-Pass the test set filename stem to `--test-set`. The evaluator matches cases by ID,
-uses references from `test_sets/`, and reads ranked contexts and generated responses
-from `test_answers/`. It writes per-case context precision, context recall, and
-noise sensitivity scores to JSON and CSV reports in `task2/evaluation_results/ragas/`
-using the selected test set name. Rerunning a set overwrites its reports.
-
-Noise sensitivity uses Ragas's relevant-context mode. Cases with a missing reference
-or empty context array are skipped. A missing generated response skips only noise
-sensitivity. Skipped or undefined scores appear as null in JSON and blank in CSV.
-Add `--dry-run` to validate inputs without API calls or report writes. Sets with
-no scorable cases still produce reports without evaluator API calls.
+Replace `sample` with a filename stem from `task2/test_sets/`.
+Add `--dry-run` to validate inputs without API calls. Evaluations write JSON
+and CSV reports to their respective folders under `task2/evaluation_results/`.
 
 ## Notes
 
