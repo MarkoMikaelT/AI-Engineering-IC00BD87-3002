@@ -1,0 +1,172 @@
+{
+  "metric": "end_to_end_latency_ms",
+  "model": "model",
+  "summary": {
+    "successful_requests": 20,
+    "failed_requests": 0,
+    "mean_ms": 675.649,
+    "median_ms": 715.025
+  },
+  "results": [
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-01",
+      "question_type": "unanswerable",
+      "question": "What did LiteratureExplorer’s first API call cost?",
+      "latency_ms": 714.958,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-02",
+      "question_type": "unanswerable",
+      "question": "Who approved LiteratureExplorer’s launch?",
+      "latency_ms": 715.092,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-03",
+      "question_type": "unanswerable",
+      "question": "How many people used LiteratureExplorer yesterday?",
+      "latency_ms": 718.769,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-04",
+      "question_type": "unanswerable",
+      "question": "What was LiteratureExplorer’s slowest request yesterday?",
+      "latency_ms": 614.021,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-05",
+      "question_type": "unanswerable",
+      "question": "What is LiteratureExplorer’s internal support email?",
+      "latency_ms": 716.377,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-06",
+      "question_type": "unanswerable",
+      "question": "What did users rate LiteratureExplorer last month?",
+      "latency_ms": 614.949,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-07",
+      "question_type": "unanswerable",
+      "question": "Which health agent did our team trial?",
+      "latency_ms": 716.721,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-08",
+      "question_type": "unanswerable",
+      "question": "What grade used our math agent first?",
+      "latency_ms": 613.253,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-09",
+      "question_type": "unanswerable",
+      "question": "What did our first simulation run cost?",
+      "latency_ms": 614.148,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-10",
+      "question_type": "unanswerable",
+      "question": "Which coding agent did our team deploy?",
+      "latency_ms": 819.326,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-11",
+      "question_type": "unanswerable",
+      "question": "What did our data agent find in yesterday’s sales?",
+      "latency_ms": 614.032,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-12",
+      "question_type": "unanswerable",
+      "question": "What did our mouse-control agent click first?",
+      "latency_ms": 718.091,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-13",
+      "question_type": "unanswerable",
+      "question": "Which Voyager world did our team use?",
+      "latency_ms": 715.672,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-14",
+      "question_type": "unanswerable",
+      "question": "What did our users choose in the ChoiceMates trial?",
+      "latency_ms": 716.891,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-15",
+      "question_type": "unanswerable",
+      "question": "What grade did our assistant receive in the ethics review?",
+      "latency_ms": 716.744,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-16",
+      "question_type": "unanswerable",
+      "question": "Which model size passed our internal scaling test?",
+      "latency_ms": 716.467,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-17",
+      "question_type": "unanswerable",
+      "question": "What was our chatbot’s sycophancy score last week?",
+      "latency_ms": 614.577,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-18",
+      "question_type": "unanswerable",
+      "question": "How many runs did our agent design search take?",
+      "latency_ms": 615.014,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-19",
+      "question_type": "unanswerable",
+      "question": "What score did G-Eval give our draft?",
+      "latency_ms": 613.766,
+      "status": "ok"
+    },
+    {
+      "file": "unanswerable.jsonl",
+      "id": "LE-UA-20",
+      "question_type": "unanswerable",
+      "question": "Which agents handled ticket 427 in our AutoGen setup?",
+      "latency_ms": 614.116,
+      "status": "ok"
+    }
+  ]
+}

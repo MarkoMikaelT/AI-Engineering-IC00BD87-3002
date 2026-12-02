@@ -1,0 +1,21 @@
+﻿file,id,question_type,question,latency_ms,status
+unanswerable.jsonl,LE-UA-01,unanswerable,What did LiteratureExplorer’s first API call cost?,714.958,ok
+unanswerable.jsonl,LE-UA-02,unanswerable,Who approved LiteratureExplorer’s launch?,715.092,ok
+unanswerable.jsonl,LE-UA-03,unanswerable,How many people used LiteratureExplorer yesterday?,718.769,ok
+unanswerable.jsonl,LE-UA-04,unanswerable,What was LiteratureExplorer’s slowest request yesterday?,614.021,ok
+unanswerable.jsonl,LE-UA-05,unanswerable,What is LiteratureExplorer’s internal support email?,716.377,ok
+unanswerable.jsonl,LE-UA-06,unanswerable,What did users rate LiteratureExplorer last month?,614.949,ok
+unanswerable.jsonl,LE-UA-07,unanswerable,Which health agent did our team trial?,716.721,ok
+unanswerable.jsonl,LE-UA-08,unanswerable,What grade used our math agent first?,613.253,ok
+unanswerable.jsonl,LE-UA-09,unanswerable,What did our first simulation run cost?,614.148,ok
+unanswerable.jsonl,LE-UA-10,unanswerable,Which coding agent did our team deploy?,819.326,ok
+unanswerable.jsonl,LE-UA-11,unanswerable,What did our data agent find in yesterday’s sales?,614.032,ok
+unanswerable.jsonl,LE-UA-12,unanswerable,What did our mouse-control agent click first?,718.091,ok
+unanswerable.jsonl,LE-UA-13,unanswerable,Which Voyager world did our team use?,715.672,ok
+unanswerable.jsonl,LE-UA-14,unanswerable,What did our users choose in the ChoiceMates trial?,716.891,ok
+unanswerable.jsonl,LE-UA-15,unanswerable,What grade did our assistant receive in the ethics review?,716.744,ok
+unanswerable.jsonl,LE-UA-16,unanswerable,Which model size passed our internal scaling test?,716.467,ok
+unanswerable.jsonl,LE-UA-17,unanswerable,What was our chatbot’s sycophancy score last week?,614.577,ok
+unanswerable.jsonl,LE-UA-18,unanswerable,How many runs did our agent design search take?,615.014,ok
+unanswerable.jsonl,LE-UA-19,unanswerable,What score did G-Eval give our draft?,613.766,ok
+unanswerable.jsonl,LE-UA-20,unanswerable,Which agents handled ticket 427 in our AutoGen setup?,614.116,ok

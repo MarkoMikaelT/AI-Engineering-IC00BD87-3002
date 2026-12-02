@@ -1,0 +1,21 @@
+﻿file,id,question_type,question,latency_ms,status
+single_paper.jsonl,LE-SP-01,single_paper,What is ReAct?,1449.706,ok
+single_paper.jsonl,LE-SP-02,single_paper,Why does the Transformer use positional encodings?,761.918,ok
+single_paper.jsonl,LE-SP-03,single_paper,How does Agent Forest combine outputs?,1416.044,ok
+single_paper.jsonl,LE-SP-04,single_paper,Why track cost in agent benchmarks?,1945.412,ok
+single_paper.jsonl,LE-SP-05,single_paper,What mattered most in the ReAct brittleness study?,996.259,ok
+single_paper.jsonl,LE-SP-06,single_paper,What limits single-vector top-k retrieval?,1153.953,ok
+single_paper.jsonl,LE-SP-07,single_paper,How is the Personal Health Agent organized?,717.054,ok
+single_paper.jsonl,LE-SP-08,single_paper,What does EduAgentQG check?,716.426,ok
+single_paper.jsonl,LE-SP-09,single_paper,How does AI Scientist-v2 explore experiments?,1126.681,ok
+single_paper.jsonl,LE-SP-10,single_paper,How does G-Eval assess text?,920.977,ok
+single_paper.jsonl,LE-SP-11,single_paper,What makes an LLM ability emergent?,1023.863,ok
+single_paper.jsonl,LE-SP-12,single_paper,What is model sycophancy?,1128.193,ok
+single_paper.jsonl,LE-SP-13,single_paper,How does ChoiceMates use agents?,1310.54,ok
+single_paper.jsonl,LE-SP-14,single_paper,How does Data Interpreter break up tasks?,736.075,ok
+single_paper.jsonl,LE-SP-15,single_paper,What counts as an advanced AI assistant?,1330.82,ok
+single_paper.jsonl,LE-SP-16,single_paper,What does Voyager store in its skill library?,819.587,ok
+single_paper.jsonl,LE-SP-17,single_paper,How do Generative Agents use memories?,1125.976,ok
+single_paper.jsonl,LE-SP-18,single_paper,How do AutoGen agents work together?,1536.01,ok
+single_paper.jsonl,LE-SP-19,single_paper,What does Meta Agent Search generate?,1023.656,ok
+single_paper.jsonl,LE-SP-20,single_paper,How does Surfer 2 interact with computers?,1023.831,ok

@@ -1,0 +1,172 @@
+{
+  "metric": "end_to_end_latency_ms",
+  "model": "model",
+  "summary": {
+    "successful_requests": 20,
+    "failed_requests": 0,
+    "mean_ms": 1113.149,
+    "median_ms": 1074.919
+  },
+  "results": [
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-01",
+      "question_type": "single_paper",
+      "question": "What is ReAct?",
+      "latency_ms": 1449.706,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-02",
+      "question_type": "single_paper",
+      "question": "Why does the Transformer use positional encodings?",
+      "latency_ms": 761.918,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-03",
+      "question_type": "single_paper",
+      "question": "How does Agent Forest combine outputs?",
+      "latency_ms": 1416.044,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-04",
+      "question_type": "single_paper",
+      "question": "Why track cost in agent benchmarks?",
+      "latency_ms": 1945.412,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-05",
+      "question_type": "single_paper",
+      "question": "What mattered most in the ReAct brittleness study?",
+      "latency_ms": 996.259,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-06",
+      "question_type": "single_paper",
+      "question": "What limits single-vector top-k retrieval?",
+      "latency_ms": 1153.953,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-07",
+      "question_type": "single_paper",
+      "question": "How is the Personal Health Agent organized?",
+      "latency_ms": 717.054,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-08",
+      "question_type": "single_paper",
+      "question": "What does EduAgentQG check?",
+      "latency_ms": 716.426,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-09",
+      "question_type": "single_paper",
+      "question": "How does AI Scientist-v2 explore experiments?",
+      "latency_ms": 1126.681,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-10",
+      "question_type": "single_paper",
+      "question": "How does G-Eval assess text?",
+      "latency_ms": 920.977,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-11",
+      "question_type": "single_paper",
+      "question": "What makes an LLM ability emergent?",
+      "latency_ms": 1023.863,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-12",
+      "question_type": "single_paper",
+      "question": "What is model sycophancy?",
+      "latency_ms": 1128.193,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-13",
+      "question_type": "single_paper",
+      "question": "How does ChoiceMates use agents?",
+      "latency_ms": 1310.54,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-14",
+      "question_type": "single_paper",
+      "question": "How does Data Interpreter break up tasks?",
+      "latency_ms": 736.075,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-15",
+      "question_type": "single_paper",
+      "question": "What counts as an advanced AI assistant?",
+      "latency_ms": 1330.82,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-16",
+      "question_type": "single_paper",
+      "question": "What does Voyager store in its skill library?",
+      "latency_ms": 819.587,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-17",
+      "question_type": "single_paper",
+      "question": "How do Generative Agents use memories?",
+      "latency_ms": 1125.976,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-18",
+      "question_type": "single_paper",
+      "question": "How do AutoGen agents work together?",
+      "latency_ms": 1536.01,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-19",
+      "question_type": "single_paper",
+      "question": "What does Meta Agent Search generate?",
+      "latency_ms": 1023.656,
+      "status": "ok"
+    },
+    {
+      "file": "single_paper.jsonl",
+      "id": "LE-SP-20",
+      "question_type": "single_paper",
+      "question": "How does Surfer 2 interact with computers?",
+      "latency_ms": 1023.831,
+      "status": "ok"
+    }
+  ]
+}

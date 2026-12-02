@@ -1,0 +1,172 @@
+{
+  "metric": "end_to_end_latency_ms",
+  "model": "model",
+  "summary": {
+    "successful_requests": 20,
+    "failed_requests": 0,
+    "mean_ms": 1374.879,
+    "median_ms": 1330.605
+  },
+  "results": [
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-01",
+      "question_type": "broad",
+      "question": "How do AI agents work?",
+      "latency_ms": 1393.497,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-02",
+      "question_type": "broad",
+      "question": "What makes a good AI prompt?",
+      "latency_ms": 1017.233,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-03",
+      "question_type": "broad",
+      "question": "How do I evaluate an AI agent?",
+      "latency_ms": 1536.198,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-04",
+      "question_type": "broad",
+      "question": "Why do language models get things wrong?",
+      "latency_ms": 2355.619,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-05",
+      "question_type": "broad",
+      "question": "How can I improve document search?",
+      "latency_ms": 1536.818,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-06",
+      "question_type": "broad",
+      "question": "How do I choose an agent design?",
+      "latency_ms": 1330.253,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-07",
+      "question_type": "broad",
+      "question": "How can AI help researchers?",
+      "latency_ms": 2049.042,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-08",
+      "question_type": "broad",
+      "question": "How can agents help people learn?",
+      "latency_ms": 1739.676,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-09",
+      "question_type": "broad",
+      "question": "What can AI simulate?",
+      "latency_ms": 1434.262,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-10",
+      "question_type": "broad",
+      "question": "How can people steer AI decisions?",
+      "latency_ms": 1125.577,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-11",
+      "question_type": "broad",
+      "question": "What makes an AI assistant trustworthy?",
+      "latency_ms": 1331.263,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-12",
+      "question_type": "broad",
+      "question": "Why do chatbots agree with people?",
+      "latency_ms": 1227.727,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-13",
+      "question_type": "broad",
+      "question": "What changes as models get bigger?",
+      "latency_ms": 1023.952,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-14",
+      "question_type": "broad",
+      "question": "Can AI help me make a choice?",
+      "latency_ms": 1228.587,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-15",
+      "question_type": "broad",
+      "question": "How can AI help analyze data?",
+      "latency_ms": 2253.658,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-16",
+      "question_type": "broad",
+      "question": "How do AI tools use a computer?",
+      "latency_ms": 613.314,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-17",
+      "question_type": "broad",
+      "question": "Can agents learn as they play?",
+      "latency_ms": 922.901,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-18",
+      "question_type": "broad",
+      "question": "How can agents improve their own designs?",
+      "latency_ms": 1127.335,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-19",
+      "question_type": "broad",
+      "question": "When should agents work as a team?",
+      "latency_ms": 919.718,
+      "status": "ok"
+    },
+    {
+      "file": "broad.jsonl",
+      "id": "LE-BQ-20",
+      "question_type": "broad",
+      "question": "How should AI handle personal health data?",
+      "latency_ms": 1330.957,
+      "status": "ok"
+    }
+  ]
+}

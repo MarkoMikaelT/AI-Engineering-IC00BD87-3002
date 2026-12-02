@@ -71,7 +71,7 @@ async def collect_test_samples(cases, base_url, api_key, model):
     return samples
 
 
-async def capture(cases_by_set):
+def load_sut_settings():
     from dotenv import load_dotenv
 
     load_dotenv(HERE.parent / ".env")
@@ -79,8 +79,12 @@ async def capture(cases_by_set):
     api_key = os.getenv("SUT_API_KEY", "").strip()
     model = os.getenv("SUT_MODEL", "").strip()
     if not base_url or not api_key or not model:
-        raise ValueError("Set SUT_MODEL and SUT_MODEL and use a nonempty model.")
+        raise ValueError("Set SUT_BASE_URL, SUT_API_KEY, and SUT_MODEL.")
+    return base_url, api_key, model
 
+
+async def capture(cases_by_set):
+    base_url, api_key, model = load_sut_settings()
     TEST_ANSWER_DIR.mkdir(exist_ok=True)
     for name, cases in cases_by_set.items():
         samples = await collect_test_samples(cases, base_url, api_key, model)

@@ -1,0 +1,21 @@
+﻿file,id,question_type,question,latency_ms,status
+broad.jsonl,LE-BQ-01,broad,How do AI agents work?,1393.497,ok
+broad.jsonl,LE-BQ-02,broad,What makes a good AI prompt?,1017.233,ok
+broad.jsonl,LE-BQ-03,broad,How do I evaluate an AI agent?,1536.198,ok
+broad.jsonl,LE-BQ-04,broad,Why do language models get things wrong?,2355.619,ok
+broad.jsonl,LE-BQ-05,broad,How can I improve document search?,1536.818,ok
+broad.jsonl,LE-BQ-06,broad,How do I choose an agent design?,1330.253,ok
+broad.jsonl,LE-BQ-07,broad,How can AI help researchers?,2049.042,ok
+broad.jsonl,LE-BQ-08,broad,How can agents help people learn?,1739.676,ok
+broad.jsonl,LE-BQ-09,broad,What can AI simulate?,1434.262,ok
+broad.jsonl,LE-BQ-10,broad,How can people steer AI decisions?,1125.577,ok
+broad.jsonl,LE-BQ-11,broad,What makes an AI assistant trustworthy?,1331.263,ok
+broad.jsonl,LE-BQ-12,broad,Why do chatbots agree with people?,1227.727,ok
+broad.jsonl,LE-BQ-13,broad,What changes as models get bigger?,1023.952,ok
+broad.jsonl,LE-BQ-14,broad,Can AI help me make a choice?,1228.587,ok
+broad.jsonl,LE-BQ-15,broad,How can AI help analyze data?,2253.658,ok
+broad.jsonl,LE-BQ-16,broad,How do AI tools use a computer?,613.314,ok
+broad.jsonl,LE-BQ-17,broad,Can agents learn as they play?,922.901,ok
+broad.jsonl,LE-BQ-18,broad,How can agents improve their own designs?,1127.335,ok
+broad.jsonl,LE-BQ-19,broad,When should agents work as a team?,919.718,ok
+broad.jsonl,LE-BQ-20,broad,How should AI handle personal health data?,1330.957,ok
