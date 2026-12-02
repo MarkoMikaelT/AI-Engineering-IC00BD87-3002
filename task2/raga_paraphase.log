@@ -1,0 +1,212 @@
+(.venv) deb@dell-debian:~/Documents/AI-Engineering-IC00BD87-3002/task2$ python3 evaluate_ragas.py --test-set paraphrase
+Loaded 20 cases for paraphrase: 20 scorable, 0 skipped.
+Evaluator model: wnofibsjlomanbprgbdp
+[1/20] paraphrase.jsonl / LE-PP-01: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.5000 (8.1s)
+  context_recall: running
+  context_recall: 0.6667 (3.7s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.4286 (65.3s)
+[2/20] paraphrase.jsonl / LE-PP-02: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (8.7s)
+  context_recall: running
+  context_recall: 0.0000 (2.0s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.0000 (61.1s)
+[3/20] paraphrase.jsonl / LE-PP-03: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (8.8s)
+  context_recall: running
+  context_recall: 1.0000 (2.2s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.8571 (50.3s)
+[4/20] paraphrase.jsonl / LE-PP-04: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.4778 (8.9s)
+  context_recall: running
+  context_recall: 1.0000 (2.6s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.8333 (54.5s)
+[5/20] paraphrase.jsonl / LE-PP-05: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2000 (8.4s)
+  context_recall: running
+  context_recall: 0.5000 (2.9s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.2500 (44.3s)
+[6/20] paraphrase.jsonl / LE-PP-06: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.8s)
+  context_recall: running
+  context_recall: 1.0000 (2.4s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.1667 (53.5s)
+[7/20] paraphrase.jsonl / LE-PP-07: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.8s)
+  context_recall: running
+  context_recall: 0.0000 (1.9s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.0000 (58.4s)
+[8/20] paraphrase.jsonl / LE-PP-08: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (8.2s)
+  context_recall: running
+  context_recall: 0.0000 (2.2s)
+  noise_sensitivity: running
+  noise_sensitivity: 0.0000 (33.1s)
+[9/20] paraphrase.jsonl / LE-PP-09: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (6.9s)
+  context_recall: running
+  context_recall: 1.0000 (1.7s)
+  noise_sensitivity: running
+Evaluation failed: [9/20] paraphrase.jsonl / LE-PP-09: noise_sensitivity failed after 18.3s (IncompleteOutputException): The output is incomplete due to a max_tokens length limit.
+(.venv) deb@dell-debian:~/Documents/AI-Engineering-IC00BD87-3002/task2$ python3 evaluate_ragas.py --test-set paraphrase
+Loaded 20 cases for paraphrase: 20 scorable, 0 skipped.
+Evaluator model: wnofibsjlomanbprgbdp
+[1/20] paraphrase.jsonl / LE-PP-01: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.5000 (8.0s)
+  context_recall: running
+  context_recall: 0.3333 (4.9s)
+  faithfulness: running
+  faithfulness: 1.0000 (8.8s)
+[2/20] paraphrase.jsonl / LE-PP-02: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.4s)
+  context_recall: running
+  context_recall: 0.0000 (1.9s)
+  faithfulness: running
+  faithfulness: 0.0000 (8.5s)
+[3/20] paraphrase.jsonl / LE-PP-03: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.4s)
+  context_recall: running
+  context_recall: 1.0000 (1.6s)
+  faithfulness: running
+  faithfulness: 1.0000 (8.1s)
+[4/20] paraphrase.jsonl / LE-PP-04: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.6792 (10.4s)
+  context_recall: running
+  context_recall: 1.0000 (2.6s)
+  faithfulness: running
+  faithfulness: 1.0000 (7.6s)
+[5/20] paraphrase.jsonl / LE-PP-05: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.2000 (8.7s)
+  context_recall: running
+  context_recall: 0.5000 (2.8s)
+  faithfulness: running
+  faithfulness: 1.0000 (6.6s)
+[6/20] paraphrase.jsonl / LE-PP-06: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.9167 (7.6s)
+  context_recall: running
+  context_recall: 1.0000 (3.0s)
+  faithfulness: running
+  faithfulness: 0.7143 (9.4s)
+[7/20] paraphrase.jsonl / LE-PP-07: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.2s)
+  context_recall: running
+  context_recall: 0.0000 (2.2s)
+  faithfulness: running
+  faithfulness: 1.0000 (8.7s)
+[8/20] paraphrase.jsonl / LE-PP-08: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.6s)
+  context_recall: running
+  context_recall: 0.0000 (2.4s)
+  faithfulness: running
+  faithfulness: 0.0000 (2.9s)
+[9/20] paraphrase.jsonl / LE-PP-09: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.4s)
+  context_recall: running
+  context_recall: 1.0000 (1.9s)
+  faithfulness: running
+  faithfulness: 1.0000 (15.3s)
+[10/20] paraphrase.jsonl / LE-PP-10: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (8.5s)
+  context_recall: running
+  context_recall: 1.0000 (1.9s)
+  faithfulness: running
+  faithfulness: 1.0000 (10.1s)
+[11/20] paraphrase.jsonl / LE-PP-11: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.8042 (7.8s)
+  context_recall: running
+  context_recall: 1.0000 (1.7s)
+  faithfulness: running
+  faithfulness: 1.0000 (7.6s)
+[12/20] paraphrase.jsonl / LE-PP-12: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.0000 (7.6s)
+  context_recall: running
+  context_recall: 0.0000 (2.0s)
+  faithfulness: running
+  faithfulness: 0.8000 (5.9s)
+[13/20] paraphrase.jsonl / LE-PP-13: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.9s)
+  context_recall: running
+  context_recall: 1.0000 (1.8s)
+  faithfulness: running
+  faithfulness: 1.0000 (4.3s)
+[14/20] paraphrase.jsonl / LE-PP-14: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.6s)
+  context_recall: running
+  context_recall: 1.0000 (2.0s)
+  faithfulness: running
+  faithfulness: 1.0000 (11.2s)
+[15/20] paraphrase.jsonl / LE-PP-15: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.5889 (7.3s)
+  context_recall: running
+  context_recall: 1.0000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (6.0s)
+[16/20] paraphrase.jsonl / LE-PP-16: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (8.0s)
+  context_recall: running
+  context_recall: 1.0000 (2.3s)
+  faithfulness: running
+  faithfulness: 1.0000 (3.4s)
+[17/20] paraphrase.jsonl / LE-PP-17: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.7s)
+  context_recall: running
+  context_recall: 1.0000 (1.8s)
+  faithfulness: running
+  faithfulness: 1.0000 (7.5s)
+[18/20] paraphrase.jsonl / LE-PP-18: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 0.9500 (7.8s)
+  context_recall: running
+  context_recall: 1.0000 (2.5s)
+  faithfulness: running
+  faithfulness: 1.0000 (10.1s)
+[19/20] paraphrase.jsonl / LE-PP-19: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.5s)
+  context_recall: running
+  context_recall: 1.0000 (1.7s)
+  faithfulness: running
+  faithfulness: 1.0000 (7.9s)
+[20/20] paraphrase.jsonl / LE-PP-20: scoring 5 retrieved contexts
+  context_precision: running
+  context_precision: 1.0000 (7.4s)
+  context_recall: running
+  context_recall: 1.0000 (1.7s)
+  faithfulness: running
+  faithfulness: 1.0000 (5.5s)
+Saved results to /home/deb/Documents/AI-Engineering-IC00BD87-3002/task2/evaluation_results/ragas/paraphrase.json
+Saved results to /home/deb/Documents/AI-Engineering-IC00BD87-3002/task2/evaluation_results/ragas/paraphrase.csv
+Finished: 20 scored, 0 partial, 0 skipped
