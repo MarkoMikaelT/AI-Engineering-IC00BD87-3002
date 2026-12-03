@@ -2,18 +2,39 @@
 
 Requires Python 3.10 or newer. Run from the repository root:
 
+Linux
 ```bash
 python3 -m venv task2/.venv
 source task2/.venv/bin/activate
 pip install -r task2/requirements.txt
 ```
 
+Windows
+```bash
+python -m venv task2/.venv
+source task2/.venv/Scripts/activate
+python -m pip install -r task2/requirements.txt
+```
+
+## Example .env
+
+At project root .env file content:
+
+```txt
+OPENAI_API_KEY=<EVALUATOR API KEY>
+RAGAS_EVALUATOR_MODEL=<EVALUATOR MODEL ID>
+OPENAI_BASE_URL=<EVALUATOR URL>
+
+SUT_BASE_URL=<SUT URL>
+SUT_API_KEY=<SUT API KEY>
+SUT_MODEL=<SUT MODEL ID>
+```
+
 ## Run the evaluations
 
-In the repository-root `.env`, set `SUT_BASE_URL`, `SUT_API_KEY`, and
-`SUT_MODEL` for answer capture and latency. Set `OPENAI_API_KEY` and
-`RAGAS_EVALUATOR_MODEL` for scoring. Set `OPENAI_BASE_URL` if using a custom
-evaluator endpoint. Existing environment variables take precedence.
+Set previous .env file before following steps.
+
+NOTE depending on your setup use *python* or *python3*
 
 Run from the repository root:
 
