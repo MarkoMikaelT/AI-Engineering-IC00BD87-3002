@@ -1,0 +1,103 @@
+from pathlib import Path
+
+from google.adk.agents import LlmAgent
+from google.adk.agents.callback_context import CallbackContext
+from google.adk.models.lite_llm import LiteLlm
+from google.adk.models.llm_request import LlmRequest
+from google.genai import types
+from PIL import Image
+from pydantic import BaseModel
+
+from canvas import render_png
+from drawing_tools import create_drawing_tools
+
+
+SUBJECT_PROMPT = (
+    "Draw a small red-and-white lighthouse on a rocky headland at dusk. "
+    "Place the lighthouse on the right, with a warm beam pointing left over "
+    "the dark blue sea. Add a low crescent moon and a few short wave crests. "
+    "Use flat colors and bold silhouettes so the lighthouse and beam read "
+    "clearly at 200 by 200 pixels."
+)
+
+
+class Review(BaseModel):
+    strengths: list[str]
+    issues: list[str]
+    next_edits: list[str]
+    stop: bool
+
+
+def create_agents(
+    model: LiteLlm, canvas: Image.Image, output_dir: Path
+) -> tuple[LlmAgent, LlmAgent]:
+    def start_painting(callback_context: CallbackContext) -> None:
+        round_number = callback_context.state.get("round_number", 0) + 1
+        callback_context.state["round_number"] = round_number
+        callback_context.state["stage"] = "painting"
+
+    def start_review(callback_context: CallbackContext) -> None:
+        round_number = callback_context.state["round_number"]
+        (output_dir / f"round-{round_number:02d}.png").write_bytes(render_png(canvas))
+        callback_context.state["stage"] = "reviewing"
+
+    def attach_canvas(
+        callback_context: CallbackContext, llm_request: LlmRequest
+    ) -> None:
+        parts = [types.Part.from_text(text="Current rendered canvas")]
+        parts.append(types.Part.from_bytes(data=render_png(canvas), mime_type="image/png"))
+        review = callback_context.state.get("review")
+        if callback_context.agent_name == "painter" and review:
+            parts.append(
+                types.Part.from_text(
+                    text="Latest Critic review:\n" + Review.model_validate(review).model_dump_json()
+                )
+            )
+        llm_request.contents.append(
+            types.Content(
+                role="user",
+                parts=parts,
+            )
+        )
+
+    def stop_if_approved(callback_context: CallbackContext) -> None:
+        review = Review.model_validate(callback_context.state["review"])
+        if review.stop:
+            callback_context.state["approved"] = True
+            callback_context.actions.escalate = True
+
+    painter = LlmAgent(
+        name="painter",
+        model=model,
+        tools=create_drawing_tools(canvas),
+        before_agent_callback=start_painting,
+        before_model_callback=attach_canvas,
+        instruction=(
+            "You are the Painter. Inspect the current rendered canvas and use "
+            "drawing tools to depict the requested subject. In later rounds, "
+            "use the Critic's feedback to refine the existing drawing. Preserve "
+            "the parts that already work. Coordinates run from 0 to 199, "
+            "with (0, 0) in the top-left corner. Use #RRGGBB colors."
+            f"\n\nSubject\n{SUBJECT_PROMPT}"
+        ),
+    )
+    critic = LlmAgent(
+        name="critic",
+        model=model,
+        include_contents="none",
+        output_schema=Review,
+        output_key="review",
+        before_agent_callback=start_review,
+        before_model_callback=attach_canvas,
+        after_agent_callback=stop_if_approved,
+        instruction=(
+            "You are the Critic. Inspect the rendered canvas and evaluate it "
+            "against the requested subject. Report what works, what needs to "
+            "change, and specific edits the Painter can make next. Set stop to "
+            "true when the drawing conveys the subject clearly and further "
+            "edits would offer little improvement."
+            f"\n\nSubject\n{SUBJECT_PROMPT}"
+        ),
+    )
+    return painter, critic
+
