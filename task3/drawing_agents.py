@@ -4,6 +4,7 @@ from google.adk.agents import LlmAgent
 from google.adk.agents.callback_context import CallbackContext
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.models.llm_request import LlmRequest
+from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 from PIL import Image
 from pydantic import BaseModel
@@ -11,6 +12,8 @@ from pydantic import BaseModel
 from canvas import render_png
 from drawing_tools import create_drawing_tools
 
+
+MAX_PAINTER_REQUESTS = 20
 
 SUBJECT_PROMPT = (
     "Draw a small red-and-white lighthouse on a rocky headland at dusk. "
@@ -31,7 +34,10 @@ class Review(BaseModel):
 def create_agents(
     model: LiteLlm, canvas: Image.Image, output_dir: Path
 ) -> tuple[LlmAgent, LlmAgent]:
+    seen_canvases: set[bytes] = set()
+
     def start_painting(callback_context: CallbackContext) -> None:
+        seen_canvases.clear()
         round_number = callback_context.state.get("round_number", 0) + 1
         callback_context.state["round_number"] = round_number
         callback_context.state["stage"] = "painting"
@@ -43,9 +49,27 @@ def create_agents(
 
     def attach_canvas(
         callback_context: CallbackContext, llm_request: LlmRequest
-    ) -> None:
-        parts = [types.Part.from_text(text="Current rendered canvas")]
-        parts.append(types.Part.from_bytes(data=render_png(canvas), mime_type="image/png"))
+    ) -> LlmResponse | None:
+        png = render_png(canvas)
+        if callback_context.agent_name == "painter":
+            reason = None
+            if png in seen_canvases:
+                reason = "The canvas returned to a state already seen this turn."
+            elif len(seen_canvases) >= MAX_PAINTER_REQUESTS:
+                reason = "The Painter reached its model request limit for this turn."
+            if reason:
+                return LlmResponse(
+                    content=types.Content(
+                        role="model",
+                        parts=[types.Part.from_text(text=f"{reason} Sending the current canvas to the Critic.")],
+                    )
+                )
+            seen_canvases.add(png)
+
+        parts = [
+            types.Part.from_text(text="Current canvas after all completed drawing commands"),
+            types.Part.from_bytes(data=png, mime_type="image/png"),
+        ]
         review = callback_context.state.get("review")
         if callback_context.agent_name == "painter" and review:
             parts.append(
@@ -59,6 +83,7 @@ def create_agents(
                 parts=parts,
             )
         )
+        return None
 
     def stop_if_approved(callback_context: CallbackContext) -> None:
         review = Review.model_validate(callback_context.state["review"])
@@ -77,7 +102,10 @@ def create_agents(
             "drawing tools to depict the requested subject. In later rounds, "
             "use the Critic's feedback to refine the existing drawing. Preserve "
             "the parts that already work. Coordinates run from 0 to 199, "
-            "with (0, 0) in the top-left corner. Use #RRGGBB colors."
+            "with (0, 0) in the top-left corner. Use #RRGGBB colors. "
+            "Each request shows the canvas after your latest edits. Check it "
+            "before drawing again. Apply each planned edit once and finish with "
+            "a short summary when the requested changes are visible."
             f"\n\nSubject\n{SUBJECT_PROMPT}"
         ),
     )

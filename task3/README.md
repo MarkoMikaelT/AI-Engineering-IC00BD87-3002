@@ -36,4 +36,6 @@ The console shows when the Painter starts drawing or refining and when the Criti
 
 The Painter edits a shared Pillow canvas with line, filled ellipse, and filled polygon tools. Both agents receive the current PNG through LiteLLM. The Critic reviews the image against the subject and returns strengths, issues, and specific edits. The next Painter turn receives that review alongside the current canvas.
 
+The Painter gets a fresh PNG after each batch of drawing commands. If the canvas repeats a state from the current turn, or the Painter uses 20 model requests, the Critic reviews the latest canvas.
+
 ADK’s `LoopAgent` runs the Painter and then the Critic in each round. The Critic can end the loop by approving the drawing. The loop ends after 30 rounds at most.
