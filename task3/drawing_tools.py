@@ -27,4 +27,11 @@ def create_drawing_tools(canvas: Image.Image):
         draw.polygon([tuple(point) for point in points], fill=color)
         return "Polygon drawn."
 
-    return [draw_line, fill_ellipse, fill_polygon]
+    def fill_square(x: int, y: int, size: int, color: str) -> str:
+        """Fill a square from top-left (x, y) with a side length in pixels and a #RRGGBB color."""
+        if size < 1:
+            return "Size must be at least 1 pixel."
+        draw.rectangle((x, y, x + size - 1, y + size - 1), fill=color)
+        return "Square drawn."
+
+    return [draw_line, fill_ellipse, fill_square, fill_polygon]

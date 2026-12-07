@@ -15,14 +15,14 @@ from drawing_tools import create_drawing_tools
 
 MAX_PAINTER_REQUESTS = 20
 
-SUBJECT_PROMPT = (
-    "Draw a small red-and-white lighthouse on a rocky headland at dusk. "
-    "Place the lighthouse on the right, with a warm beam pointing left over "
-    "the dark blue sea. Add a low crescent moon and a few short wave crests. "
-    "Use flat colors and bold silhouettes so the lighthouse and beam read "
-    "clearly at 200 by 200 pixels."
-)
-
+# SUBJECT_PROMPT = (
+#     "Draw a small red-and-white lighthouse on a rocky headland at dusk. "
+#     "Place the lighthouse on the right, with a warm beam pointing left over "
+#     "the dark blue sea. Add a low crescent moon and a few short wave crests. "
+#     "Use flat colors and bold silhouettes so the lighthouse and beam read "
+#     "clearly at 200 by 200 pixels."
+# )
+SUBJECT_PROMPT = "Draw a dog on a green field."
 
 class Review(BaseModel):
     strengths: list[str]
@@ -98,15 +98,18 @@ def create_agents(
         before_agent_callback=start_painting,
         before_model_callback=attach_canvas,
         instruction=(
-            "You are the Painter. Inspect the current rendered canvas and use "
-            "drawing tools to depict the requested subject. In later rounds, "
-            "use the Critic's feedback to refine the existing drawing. Preserve "
-            "the parts that already work. Coordinates run from 0 to 199, "
-            "with (0, 0) in the top-left corner. Use #RRGGBB colors. "
-            "Each request shows the canvas after your latest edits. Check it "
-            "before drawing again. Apply each planned edit once and finish with "
-            "a short summary when the requested changes are visible."
-            f"\n\nSubject\n{SUBJECT_PROMPT}"
+            """
+            You are the Painter. Inspect the current rendered canvas and use drawing tools to depict the requested subject. 
+            In later rounds, use the Critic's feedback to refine the existing drawing.
+            Preserve the parts that already work. 
+            Prefer simple shapes like ellipses and squares. Only apply other shapes if requested.
+            Coordinates run from 0 to 199, with (0, 0) in the top-left corner. Use #RRGGBB colors. 
+            Each request shows the canvas after your latest edits. 
+            Check it before drawing again. 
+            Apply each planned edit once and finish with a short summary when the requested changes are visible.   
+        """ 
+        + f"\n\nSubject\n{SUBJECT_PROMPT}"
+            
         ),
     )
     critic = LlmAgent(
@@ -119,12 +122,14 @@ def create_agents(
         before_model_callback=attach_canvas,
         after_agent_callback=stop_if_approved,
         instruction=(
-            "You are the Critic. Inspect the rendered canvas and evaluate it "
-            "against the requested subject. Report what works, what needs to "
-            "change, and specific edits the Painter can make next. Set stop to "
-            "true when the drawing conveys the subject clearly and further "
-            "edits would offer little improvement."
-            f"\n\nSubject\n{SUBJECT_PROMPT}"
+            """
+            You are the Critic. Inspect the rendered canvas and evaluate it against the requested subject. 
+            Report what needs to change, with clear instructions what should be added or removed.
+            Instructions should simply state where, what color, what shape should be used.
+            Painter has the following tools available draw_line, fill_square, fill_ellipse, fill_polygon.
+            Set stop to true when the drawing conveys the subject clearly and further edits would offer little improvement.
+            """
+            + f"\n\nSubject\n{SUBJECT_PROMPT}"
         ),
     )
     return painter, critic
