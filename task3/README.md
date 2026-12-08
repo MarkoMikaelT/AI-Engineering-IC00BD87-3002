@@ -22,8 +22,6 @@ DRAWING_MODEL=<MODEL NAME>
 OPENAI_API_KEY=<API_KEY>
 ```
 
-For a custom endpoint, set `DRAWING_API_BASE` and `DRAWING_API_KEY` as needed by your LiteLLM provider.
-
 ```bash
 python main.py --subject "Midnight sunrise with stars in the sky"
 ```

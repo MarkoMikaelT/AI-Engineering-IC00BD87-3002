@@ -94,8 +94,8 @@ def main() -> None:
     if not model_name:
         parser.error(f"Set DRAWING_MODEL in {env_file}.")
 
-    api_base = config.get("DRAWING_API_BASE") or config.get("OPENAI_BASE_URL")
-    api_key = config.get("DRAWING_API_KEY") or config.get("OPENAI_API_KEY")
+    api_base = config.get("OPENAI_BASE_URL")
+    api_key = config.get("OPENAI_API_KEY")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     run_dir = Path(mkdtemp(prefix=f"run-{datetime.now().strftime('%Y%m%d%H%M%S')}", dir=args.output_dir))
     asyncio.run(run(run_dir, model_name, api_base, api_key, subject=args.subject))
