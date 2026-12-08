@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+from datetime import datetime
 import json
 from pathlib import Path
 from tempfile import mkdtemp
@@ -12,13 +13,17 @@ if TYPE_CHECKING:
 
 
 async def run(
-    output_dir: Path, model_name: str, api_base: str | None, api_key: str | None
+    output_dir: Path,
+    model_name: str,
+    api_base: str | None,
+    api_key: str | None,
+    subject: str | None = None,
 ) -> None:
     from google.adk.models.lite_llm import LiteLlm
     from workflow import create_workflow
 
     model = LiteLlm(model=model_name, api_base=api_base, api_key=api_key)
-    workflow = create_workflow(model, output_dir)
+    workflow = create_workflow(model, output_dir, subject=subject)
     print(f"Saving round images to {output_dir}", flush=True)
 
     with (output_dir / "conversation.jsonl").open("w", encoding="utf-8", buffering=1) as log:
@@ -79,8 +84,9 @@ async def run_session(workflow: "LoopAgent", log: TextIO) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Draw and refine a lighthouse with Google ADK.")
+    parser = argparse.ArgumentParser(description="Draw and refine an image with Google ADK.")
     parser.add_argument("--output-dir", type=Path, default=Path("output"))
+    parser.add_argument("--subject", help='Drawing prompt (default: "Draw a cat.").')
     args = parser.parse_args()
     env_file = Path(__file__).resolve().parents[1] / ".env"
     config = dotenv_values(env_file, interpolate=False)
@@ -91,8 +97,8 @@ def main() -> None:
     api_base = config.get("DRAWING_API_BASE") or config.get("OPENAI_BASE_URL")
     api_key = config.get("DRAWING_API_KEY") or config.get("OPENAI_API_KEY")
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    run_dir = Path(mkdtemp(prefix="run-", dir=args.output_dir))
-    asyncio.run(run(run_dir, model_name, api_base, api_key))
+    run_dir = Path(mkdtemp(prefix=f"run-{datetime.now().strftime('%Y%m%d%H%M%S')}", dir=args.output_dir))
+    asyncio.run(run(run_dir, model_name, api_base, api_key, subject=args.subject))
 
 
 if __name__ == "__main__":

@@ -7,8 +7,10 @@ Two Google ADK agents draw and refine a 200×200 PNG.
 Use Python 3.11 or newer. From the project root, run:
 
 ```bash
-python3 -m venv .venv
+python3 -m venv .venv 
+#windows: python -m venv .venv
 source .venv/bin/activate
+#windows: source .venv/scripts/activate 
 python -m pip install -r requirements.txt
 ```
 
@@ -23,14 +25,12 @@ OPENAI_API_KEY=<API_KEY>
 For a custom endpoint, set `DRAWING_API_BASE` and `DRAWING_API_KEY` as needed by your LiteLLM provider.
 
 ```bash
-python main.py
+python main.py --subject "Midnight sunrise with stars in the sky"
 ```
 
+Omit `--subject` to use the default prompt, `Draw a cat.`
+
 The console shows when the Painter starts drawing or refining and when the Critic starts reviewing. Each run saves its round PNGs and a `conversation.jsonl` transcript in a fresh directory under `output/`. The transcript includes Painter and Critic messages, tool calls and results, and references to the PNGs reviewed by the Critic. Use `--output-dir` to choose another parent folder.
-
-## Subject prompt
-
-> Draw a small red-and-white lighthouse on a rocky headland at dusk. Place the lighthouse on the right, with a warm beam pointing left over the dark blue sea. Add a low crescent moon and a few short wave crests. Use flat colors and bold silhouettes so the lighthouse and beam read clearly at 200 by 200 pixels.
 
 ## Design
 
