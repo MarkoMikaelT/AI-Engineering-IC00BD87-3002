@@ -14,7 +14,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Set these values in the repository root `.env` (`../.env` from `task3`). Choose a LiteLLM model that accepts image input and supports tool calling and structured output. For example:
+Set these values in the repository root `.env` (`../.env` from `task3`). Choose a LiteLLM model that accepts image input and supports tool calling and structured output. 
+
+For example:
 
 ```dotenv
 OPENAI_BASE_URL=<URL>
@@ -32,8 +34,14 @@ The console shows when the Painter starts drawing or refining and when the Criti
 
 ## Design
 
-The Painter edits a shared Pillow canvas with line, filled ellipse, and filled polygon tools. Both agents receive the current PNG through LiteLLM. The Critic reviews the image against the subject and returns strengths, issues, and specific edits. The next Painter turn receives that review alongside the current canvas.
+Agent loop follows a sequential evaluator-optimizer pattern. An initialized loop runs the same order of agents until a set stop goal is met. This pattern was used for the agent loop to have a iterative "self-improving" flow without a user in the loop. 
 
-The Painter gets a fresh PNG after each batch of drawing commands. If the canvas repeats a state from the current turn, or the Painter uses 20 model requests, the Critic reviews the latest canvas.
+To get the painter agent working in the wanted guidelines a tool use pattern was utilized. The painter is given a set of drawing tools to make it easier for it create the requested painting. This way hard restrictions could also be made so that the agent for example doesn't draw outside the allotted canvas.
 
-ADK’s `LoopAgent` runs the Painter and then the Critic in each round. The Critic can end the loop by approving the drawing. The loop ends after 30 rounds at most.
+## Painter result review.
+
+See the [latest recorded run](/task3/output/run-20261208174642q38ys1hu/) for the round images and transcript.
+
+The results were surprisingly good. The is mostly a clear direction with the additions but the critic agent seems tends to start reworking same areas again and againg instead of stopping the process. 
+
+[Best result in my opinion](/task3/output/run-20261208174642q38ys1hu/round-27.png) is not cleared OK by the critic and instead the sun is fully drawn over in the [next iteration](/task3/output/run-20261208174642q38ys1hu/round-27.png)
